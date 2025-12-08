@@ -5,4 +5,4 @@ metadata:
 data:
   mysql-user: user
   mysql-password: password
-
+  mysql-database: mydb
