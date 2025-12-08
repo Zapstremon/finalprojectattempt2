@@ -1,13 +1,28 @@
 pipeline {
-    agent any
+    agent {
+        kubernetes {
+            yaml """
+apiVersion: v1
+kind: Pod
+spec:
+  containers:
+  - name: jenkins
+    image: jenkins/jenkins:lts
+  - name: maven
+    image: maven:3.9.6-eclipse-temurin-17
+    command:
+    - cat
+    tty: true
+"""
+        }
+    }
 
     stages {
         stage('Build Artifact') {
             steps {
-                sh """
-                    kubectl exec -it \$(kubectl get pod -l app=jenkins -o jsonpath='{.items[0].metadata.name}') \
-                        -c maven -- mvn clean package -DskipTests
-                """
+                container('maven') {
+                    sh 'mvn clean package -DskipTests'
+                }
             }
         }
 
