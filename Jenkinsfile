@@ -12,6 +12,11 @@ pipeline {
                 sh 'mvn clean package -DskipTests'
             }
         }
+        stage('Checkout') {
+            steps {
+                git url: 'https://github.com/Zapstremon/finalprojectattempt2.git'
+            }
+        }
 
         stage('Upload to Nexus') {
             steps {
