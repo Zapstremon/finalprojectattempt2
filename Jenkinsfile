@@ -5,7 +5,7 @@ pipeline {
         stage('Build Artifact') {
             steps {
                 sh """
-                    kubectl exec -it $(kubectl get pod -l app=jenkins -o jsonpath='{.items[0].metadata.name}') \
+                    kubectl exec -it \$(kubectl get pod -l app=jenkins -o jsonpath='{.items[0].metadata.name}') \
                         -c maven -- mvn clean package -DskipTests
                 """
             }
