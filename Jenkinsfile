@@ -30,23 +30,28 @@ spec:
 
         stage('Upload to Nexus') {
             steps {
-                nexusArtifactUploader(
-                    nexusVersion: 'nexus3',
-                    protocol: 'http',
-                    nexusUrl: 'nexus-service:8081',
-                    groupId: 'com.example',
-                    version: '1.0.0',
-                    repository: 'maven-releases',
-                    credentialsId: 'nexus-creds',
-                    artifacts: [
-                        [
-                            artifactId: 'demo',
-                            classifier: '',
-                            file: 'app/target/demo-1.0.0.jar',
-                            type: 'jar'
-                        ]
-                    ]
-                )
+                nexusPublisher(
+    nexusInstanceId: 'nexus',
+    nexusRepositoryId: 'maven-releases',
+    packages: [
+        [
+            $class: 'MavenPackage',
+            mavenAssetList: [
+                [
+                    classifier: '',
+                    extension: 'jar',
+                    filePath: 'app/target/demo-1.0.0.jar'
+                ]
+            ],
+            mavenCoordinate: [
+                groupId: 'com.example',
+                artifactId: 'demo',
+                version: '1.0.0'
+            ]
+        ]
+    ]
+)
+
             }
         }
     }
