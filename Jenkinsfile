@@ -30,11 +30,13 @@ spec:
 
         stage('Upload to Nexus') {
     steps {
+		withCredentials([usernamePassword(credentialsId: 'nexus-creds', usernameVariable: 'NEXUS_USER', passwordVariable: 'NEXUS_PASS')]) {
         sh '''
             curl -v -u $NEXUS_USER:$NEXUS_PASS \
             --upload-file app/target/demo-1.0.0.jar \
             "http://nexus-service:8081/repository/maven-releases/com/example/demo/1.0.0/demo-1.0.0.jar"
         '''
+		}
     }
 }
 
