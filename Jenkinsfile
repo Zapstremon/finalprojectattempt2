@@ -40,9 +40,9 @@ spec:
                     credentialsId: 'nexus-creds',
                     artifacts: [
                         [
-                            artifactId: 'webapp',
+                            artifactId: 'demo',
                             classifier: '',
-                            file: 'target/webapp-1.0.0.jar',
+                            file: 'app/target/demo-1.0.0.jar',
                             type: 'jar'
                         ]
                     ]
