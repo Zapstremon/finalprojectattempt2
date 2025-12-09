@@ -20,7 +20,10 @@ spec:
         stage('Build Artifact') {
             steps {
                 container('maven') {
-                    sh 'mvn clean package -DskipTests'
+                    sh '''
+			cd app
+			mvn clean package -DskipTests
+		'''
                 }
             }
         }

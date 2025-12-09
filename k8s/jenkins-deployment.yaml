@@ -27,4 +27,12 @@ spec:
           limits:
             cpu: "1"
             memory: "1Gi"
+        volumeMounts:
+        - name: jenkins-home
+          mountPath: /var/jenkins_home
+
+      volumes:
+      - name: jenkins-home
+        persistentVolumeClaim:
+          claimName: jenkins-pvc
 
