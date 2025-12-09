@@ -29,30 +29,14 @@ spec:
         }
 
         stage('Upload to Nexus') {
-            steps {
-                nexusPublisher(
-    nexusInstanceId: 'nexus',
-    nexusRepositoryId: 'maven-releases',
-    packages: [
-        [
-            $class: 'MavenPackage',
-            mavenAssetList: [
-                [
-                    classifier: '',
-                    extension: 'jar',
-                    filePath: 'app/target/demo-1.0.0.jar'
-                ]
-            ],
-            mavenCoordinate: [
-                groupId: 'com.example',
-                artifactId: 'demo',
-                version: '1.0.0'
-            ]
-        ]
-    ]
-)
+    steps {
+        sh '''
+            curl -v -u $NEXUS_USER:$NEXUS_PASS \
+            --upload-file app/target/demo-1.0.0.jar \
+            "http://nexus-service:8081/repository/maven-releases/com/example/demo/1.0.0/demo-1.0.0.jar"
+        '''
+    }
+}
 
-            }
-        }
     }
 }
